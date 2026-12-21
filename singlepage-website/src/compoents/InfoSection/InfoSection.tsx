@@ -12,7 +12,24 @@ import {
   ImgWrapper,
   Img,
 } from "./InfoSection.element";
-const InfoSection = ({
+
+interface InfoSectionProps {
+  primary?: boolean;
+  lightBg?: boolean;
+  imgStart?: boolean;
+  lightTopLine?: boolean;
+  lightText?: boolean;
+  lightTextDesc?: boolean;
+  buttonLabel: string;
+  topLine: string;
+  headline: string;
+  description: string;
+  start?: boolean;
+  img: string;
+  alt: string;
+}
+
+const InfoSection: React.FC<InfoSectionProps> = ({
   primary,
   lightBg,
   imgStart,

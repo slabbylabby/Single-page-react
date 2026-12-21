@@ -1,7 +1,7 @@
 export const homeObjOne1 = {
   lightBg: false,
   primary: true,
-  imgStart: "",
+  imgStart: false,
   lightTopLine: true,
   lightText: true,
   lightTextDesc: true,
@@ -10,14 +10,14 @@ export const homeObjOne1 = {
   headline: "Lead Generation Specialist for Online Business",
   description:
     "We help business owners increase their revenue. Our team of unique specialist can help you acheive your business goals.",
-  start: "",
+  start: false,
   img: require("../Pages/images/svg-1.svg").default,
   alt: "Image",
 };
 export const homeObjOne2 = {
   lightBg: true,
   primary: false,
-  imgStart: "start",
+  imgStart: true,
   lightTopLine: false,
   lightText: false,
   lightTextDesc: false,
@@ -26,14 +26,14 @@ export const homeObjOne2 = {
   headline: "Lead Generation Specialist for Online Business",
   description:
     "We help business owners increase their revenue. Our team of unique specialist can help you acheive your business goals.",
-  start: "true",
+  start: true,
   img: require("../Pages/images/profile.jpg"),
   alt: "Image",
 };
 export const homeObjOne3 = {
   lightBg: false,
   primary: true,
-  imgStart: "",
+  imgStart: false,
   lightTopLine: true,
   lightText: true,
   lightTextDesc: true,
@@ -42,7 +42,7 @@ export const homeObjOne3 = {
   headline: "Lead Generation Specialist for Online Business",
   description:
     "We help business owners increase their revenue. Our team of unique specialist can help you acheive your business goals.",
-  start: "",
+  start: false,
   img: require("../Pages/images/svg-2.svg").default,
   alt: "Image",
 };
@@ -50,7 +50,7 @@ export const homeObjOne3 = {
 export const homeObjOne4 = {
   lightBg: true,
   primary: false,
-  imgStart: "start",
+  imgStart: true,
   lightTopLine: false,
   lightText: false,
   lightTextDesc: false,
@@ -59,7 +59,7 @@ export const homeObjOne4 = {
   headline: "Lead Generation Specialist for Online Business",
   description:
     "We help business owners increase their revenue. Our team of unique specialist can help you acheive your business goals.",
-  start: "true",
+  start: true,
   img: require("../Pages/images/svg-3.svg").default,
   alt: "Image",
 };

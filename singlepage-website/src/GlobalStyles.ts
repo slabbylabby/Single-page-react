@@ -10,6 +10,13 @@ const GlobalStyle = createGlobalStyle`
     }
 
 `;
+
+interface ButtonProps {
+  primary?: boolean;
+  big?: boolean;
+  fontBig?: boolean;
+}
+
 export const Conatainer = styled.div`
   z-index: 1;
   width: 100%;
@@ -25,7 +32,7 @@ export const Conatainer = styled.div`
   }
 `;
 
-export const Button = styled.button`
+export const Button = styled.button<ButtonProps>`
   border-radius: 4px;
   background: ${({ primary }) => (primary ? "#4859F7" : "#0467FB")};
   white-space: nowrap;

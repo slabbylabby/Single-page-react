@@ -51,7 +51,11 @@ export const MobileIcon = styled.div`
     }
 `;
 
-export const NavMenu = styled.ul`
+interface NavMenuProps {
+  click?: boolean;
+}
+
+export const NavMenu = styled.ul<NavMenuProps>`
   display: flex;
   align-items: center;
   list-style: none;

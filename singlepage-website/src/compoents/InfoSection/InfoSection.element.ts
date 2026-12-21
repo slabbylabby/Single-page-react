@@ -1,12 +1,36 @@
 import styled from "styled-components";
 
-export const InfoSec = styled.div`
+interface InfoSecProps {
+  lightBg?: boolean;
+}
+
+interface InfoRowProps {
+  imgStart?: boolean;
+}
+
+interface TopLineProps {
+  lightTopLine?: boolean;
+}
+
+interface HeadingProps {
+  lightText?: boolean;
+}
+
+interface SubtitleProps {
+  lightTextDesc?: boolean;
+}
+
+interface ImgWrapperProps {
+  start?: boolean;
+}
+
+export const InfoSec = styled.div<InfoSecProps>`
     color: #fff;
     padding: 160px 0;
     background: ${({lightBg}) => (lightBg ? '#fff' : '#101522')};
 `;
 
-export const InfoRow = styled.div`
+export const InfoRow = styled.div<InfoRowProps>`
   display: flex;
   margin: 0 -15px -15px -15px;
   flex-wrap: wrap;
@@ -41,7 +65,7 @@ export const TextWrapper = styled.div`
     }
 `;
 
-export const TopLine = styled.div`
+export const TopLine = styled.div<TopLineProps>`
     color: ${({lightTopLine})=>(lightTopLine ? "#a9b3c1":"#4B59F7")};
     font-size:18px;
     line-height: 16px;
@@ -49,7 +73,7 @@ export const TopLine = styled.div`
     margin-bottom: 16px;
 `;
 
-export const Heading = styled.h1`
+export const Heading = styled.h1<HeadingProps>`
     margin-bottom: 24px;
     font-size:40px;
     line-height: 1.1;
@@ -58,7 +82,7 @@ export const Heading = styled.h1`
 
 `;
 
-export const Subtitle = styled.p`
+export const Subtitle = styled.p<SubtitleProps>`
   max-width: 440px;
   margin-bottom: 35px;
   font-size: 18px;
@@ -66,7 +90,7 @@ export const Subtitle = styled.p`
   color: ${({ lightTextDesc }) => (lightTextDesc ? "#a9b3c1" : "#1c2237")};
 `;
 
-export const ImgWrapper = styled.div`
+export const ImgWrapper = styled.div<ImgWrapperProps>`
     max-width: 555px;
     display: flex;
     justify-content: ${({start})=>(start ? 'flex-start' : 'flex-end')};
