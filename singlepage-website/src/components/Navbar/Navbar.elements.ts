@@ -4,7 +4,7 @@ import { FaMagento } from "react-icons/fa"
 import { Link } from "react-router-dom"
 
 export const Nav = styled.nav`
-  background: #101522;
+  background: #32373c;
   height: 50px;
   display: flex;
   justify-content: center;
@@ -37,6 +37,7 @@ export const NavLogo = styled(Link)`
 
 export const NavIcon = styled(FaMagento)`
   margin-right: 0.5rem;
+  color: #cf2e2e;
 `
 
 export const MobileIcon = styled.div`
@@ -50,6 +51,7 @@ export const MobileIcon = styled.div`
     transform: translate(-100%, 60%) !important;
     font-size: 1.8rem;
     cursor: pointer;
+    color: #fff;
   }
 `;
 
@@ -74,7 +76,7 @@ export const NavMenu = styled.ul<NavMenuProps>`
     left: ${({ click }) => (click ? 0 : "-100%")};
     opacity: 1;
     transition: all 0.5s ease-in-out;
-    background: #101522;
+    background: #32373c;
   }
 `;
 
@@ -85,7 +87,7 @@ export const NavItem = styled.li`
   align-items: center;
 
   &:hover {
-    border-bottom: 2px solid #4b59f7;
+    border-bottom: 2px solid #cf2e2e;
   }
 
   @media screen and (max-width: 960px) {
@@ -115,7 +117,7 @@ export const NavLinks = styled(Link)`
     font-size: 1rem;
 
     &:hover {
-      color: #4b59f7;
+      color: #cf2e2e;
       transition: all 0.3s ease;
     }
   }

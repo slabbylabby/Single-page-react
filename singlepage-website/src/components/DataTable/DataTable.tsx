@@ -116,16 +116,16 @@ const DataTable = () => {
   };
 
   return (
-    <div style={{ padding: "40px 20px", background: "#101522", color: "#f7f8fa", minHeight: "100vh" }}>
+    <div style={{ padding: "40px 20px", background: "#32373c", color: "#ffffff", minHeight: "100vh" }}>
       <div style={{ maxWidth: "100%", width: "100%", margin: "0 auto" }}>
         {/* Header Section */}
         <div style={{ marginBottom: "30px", display: "flex", alignItems: "center", justifyContent: "space-between", paddingRight: "20px" }}>
           <div>
-            <h1 style={{ fontSize: "40px", fontWeight: "bold", marginBottom: "5px", color: "#f7f8fa", lineHeight: "1.2" }}>
+            <h1 style={{ fontSize: "40px", fontWeight: "bold", marginBottom: "5px", color: "#ffffff", lineHeight: "1.2" }}>
               Inventory Management
             </h1>
             {fileName && (
-              <p style={{ fontSize: "13px", color: "#4b59f7", fontWeight: "500", lineHeight: "1.4" }}>
+              <p style={{ fontSize: "13px", color: "#cf2e2e", fontWeight: "500", lineHeight: "1.4" }}>
                 📄 Loaded from: {fileName}
               </p>
             )}
@@ -151,7 +151,7 @@ const DataTable = () => {
               style={{
                 display: "inline-block",
                 padding: "10px 18px",
-                background: "linear-gradient(to right, #4859F7, #0467FB)",
+                background: "linear-gradient(to right, #cf2e2e, #ff6900)",
                 color: "#fff",
                 fontWeight: "600",
                 fontSize: "13px",
@@ -159,18 +159,18 @@ const DataTable = () => {
                 cursor: "pointer",
                 transition: "all 0.3s ease",
                 border: "2px solid transparent",
-                boxShadow: "0 2px 8px rgba(72, 89, 247, 0.3)",
+                boxShadow: "0 2px 8px rgba(207, 46, 46, 0.3)",
                 lineHeight: "1.4",
               }}
               onMouseEnter={(e) => {
                 (e.currentTarget as HTMLLabelElement).style.boxShadow =
-                  "0 4px 12px rgba(72, 89, 247, 0.5)";
+                  "0 4px 12px rgba(207, 46, 46, 0.5)";
                 (e.currentTarget as HTMLLabelElement).style.transform =
                   "translateY(-2px)";
               }}
               onMouseLeave={(e) => {
                 (e.currentTarget as HTMLLabelElement).style.boxShadow =
-                  "0 2px 8px rgba(72, 89, 247, 0.3)";
+                  "0 2px 8px rgba(207, 46, 46, 0.3)";
                 (e.currentTarget as HTMLLabelElement).style.transform =
                   "translateY(0)";
               }}
@@ -189,8 +189,8 @@ const DataTable = () => {
                 fontSize: "22px",
                 fontWeight: "600",
                 marginBottom: "15px",
-                color: "#f7f8fa",
-                borderBottom: "3px solid #4859F7",
+                color: "#ffffff",
+                borderBottom: "3px solid #cf2e2e",
                 paddingBottom: "8px",
                 lineHeight: "1.3",
               }}
@@ -228,7 +228,7 @@ const DataTable = () => {
                       {/* Category Header */}
                       <tr
                         style={{
-                          background: "linear-gradient(to right, #4859F7, #0467FB)",
+                          background: "linear-gradient(to right, #cf2e2e, #ff6900)",
                         }}
                       >
                         <th
@@ -250,7 +250,7 @@ const DataTable = () => {
                       {/* Column Headers */}
                       <tr
                         style={{
-                          background: "rgba(72, 89, 247, 0.9)",
+                          background: "#2a2e31",
                         }}
                       >
                         <th
@@ -306,25 +306,25 @@ const DataTable = () => {
                         <tr
                           key={`${subcategoryName}-${idx}`}
                           style={{
-                            background: "#1a2032",
-                            borderBottom: "1px solid #2a3a52",
+                            background: "#3d4248",
+                            borderBottom: "1px solid #2a2e31",
                             transition: "background-color 0.3s ease",
                           }}
                           onMouseEnter={(e) => {
-                            (e.currentTarget as HTMLTableRowElement).style.background = "#2a3a52";
+                            (e.currentTarget as HTMLTableRowElement).style.background = "#4a4f54";
                           }}
                           onMouseLeave={(e) => {
-                            (e.currentTarget as HTMLTableRowElement).style.background = "#1a2032";
+                            (e.currentTarget as HTMLTableRowElement).style.background = "#3d4248";
                           }}
                         >
                           <td
                             style={{
                               padding: "9px 10px",
                               textAlign: "left",
-                              color: "#f7f8fa",
+                              color: "#ffffff",
                               fontWeight: "500",
                               fontSize: "13px",
-                              border: "1px solid #2a3a52",
+                              border: "1px solid #2a2e31",
                               lineHeight: "1.4",
                             }}
                           >
@@ -334,11 +334,11 @@ const DataTable = () => {
                             style={{
                               padding: "9px 10px",
                               textAlign: "center",
-                              color: "#4b59f7",
+                              color: "#ff6900",
                               fontWeight: "600",
                               fontSize: "13px",
-                              border: "1px solid #2a3a52",
-                              background: "rgba(72, 89, 247, 0.15)",
+                              border: "1px solid #2a2e31",
+                              background: "rgba(207, 46, 46, 0.1)",
                               lineHeight: "1.4",
                             }}
                           >
@@ -348,7 +348,7 @@ const DataTable = () => {
                             style={{
                               padding: "9px 10px",
                               textAlign: "center",
-                              border: "1px solid #2a3a52",
+                              border: "1px solid #2a2e31",
                             }}
                           >
                             <span

@@ -32,7 +32,7 @@ export const Conatainer = styled.div`
 
 export const Button = styled.button<ButtonProps>`
   border-radius: 4px;
-  background: ${({ primary }) => (primary ? "#4859F7" : "#0467FB")};
+  background: ${({ primary }) => (primary ? "#cf2e2e" : "#0693e3")};
   white-space: nowrap;
   padding: ${({ big }) => (big ? "12px 64px" : "10px 20px")};
   color: #fff;
@@ -43,7 +43,7 @@ export const Button = styled.button<ButtonProps>`
 
   &:hover {
     transition: all 0.3s ease-out;
-    background: ${({ primary }) => (primary ? "#0467FB" : "#4859F7")};
+    background: ${({ primary }) => (primary ? "#0693e3" : "#cf2e2e")};
   }
 
   @media screen and (max-width: 960px) {

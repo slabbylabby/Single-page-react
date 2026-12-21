@@ -6,7 +6,7 @@ export const PricingSection = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: #4b59f7;
+  background: #32373c;
 `;
 
 export const PricingWrapper = styled.div`
@@ -44,8 +44,8 @@ export const PricingContainer = styled.div`
 `;
 
 export const PricingCard = styled(Link)`
-  background: #242424;
-  box-shadow: 0 6px 20px rgba(56, 125, 255, 0.2);
+  background: #2a2e31;
+  box-shadow: 0 6px 20px rgba(207, 46, 46, 0.2);
   width: 280px;
   height: 500px;
   text-decoration: none;
