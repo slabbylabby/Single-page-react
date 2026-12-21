@@ -116,16 +116,16 @@ const DataTable = () => {
   };
 
   return (
-    <div style={{ padding: "40px 20px", background: "#fff", color: "#1c2237", minHeight: "100vh" }}>
+    <div style={{ padding: "40px 20px", background: "#101522", color: "#f7f8fa", minHeight: "100vh" }}>
       <div style={{ maxWidth: "100%", width: "100%", margin: "0 auto" }}>
         {/* Header Section */}
         <div style={{ marginBottom: "30px", display: "flex", alignItems: "center", justifyContent: "space-between", paddingRight: "20px" }}>
           <div>
-            <h1 style={{ fontSize: "40px", fontWeight: "bold", marginBottom: "5px", color: "#1c2237", lineHeight: "1.2" }}>
+            <h1 style={{ fontSize: "40px", fontWeight: "bold", marginBottom: "5px", color: "#f7f8fa", lineHeight: "1.2" }}>
               Inventory Management
             </h1>
             {fileName && (
-              <p style={{ fontSize: "13px", color: "#0467FB", fontWeight: "500", lineHeight: "1.4" }}>
+              <p style={{ fontSize: "13px", color: "#4b59f7", fontWeight: "500", lineHeight: "1.4" }}>
                 📄 Loaded from: {fileName}
               </p>
             )}
@@ -189,7 +189,7 @@ const DataTable = () => {
                 fontSize: "22px",
                 fontWeight: "600",
                 marginBottom: "15px",
-                color: "#1c2237",
+                color: "#f7f8fa",
                 borderBottom: "3px solid #4859F7",
                 paddingBottom: "8px",
                 lineHeight: "1.3",
@@ -306,25 +306,25 @@ const DataTable = () => {
                         <tr
                           key={`${subcategoryName}-${idx}`}
                           style={{
-                            background: "#fff",
-                            borderBottom: "1px solid #f0f0f0",
+                            background: "#1a2032",
+                            borderBottom: "1px solid #2a3a52",
                             transition: "background-color 0.3s ease",
                           }}
                           onMouseEnter={(e) => {
-                            (e.currentTarget as HTMLTableRowElement).style.background = "#f5f7ff";
+                            (e.currentTarget as HTMLTableRowElement).style.background = "#2a3a52";
                           }}
                           onMouseLeave={(e) => {
-                            (e.currentTarget as HTMLTableRowElement).style.background = "#fff";
+                            (e.currentTarget as HTMLTableRowElement).style.background = "#1a2032";
                           }}
                         >
                           <td
                             style={{
                               padding: "9px 10px",
                               textAlign: "left",
-                              color: "#1c2237",
+                              color: "#f7f8fa",
                               fontWeight: "500",
                               fontSize: "13px",
-                              border: "1px solid #f0f0f0",
+                              border: "1px solid #2a3a52",
                               lineHeight: "1.4",
                             }}
                           >
@@ -334,11 +334,11 @@ const DataTable = () => {
                             style={{
                               padding: "9px 10px",
                               textAlign: "center",
-                              color: "#1c2237",
+                              color: "#4b59f7",
                               fontWeight: "600",
                               fontSize: "13px",
-                              border: "1px solid #f0f0f0",
-                              background: "rgba(72, 89, 247, 0.08)",
+                              border: "1px solid #2a3a52",
+                              background: "rgba(72, 89, 247, 0.15)",
                               lineHeight: "1.4",
                             }}
                           >
@@ -348,7 +348,7 @@ const DataTable = () => {
                             style={{
                               padding: "9px 10px",
                               textAlign: "center",
-                              border: "1px solid #f0f0f0",
+                              border: "1px solid #2a3a52",
                             }}
                           >
                             <span
