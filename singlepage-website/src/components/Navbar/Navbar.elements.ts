@@ -122,3 +122,37 @@ export const NavLinks = styled(Link)`
     }
   }
 `;
+
+export const ImportButton = styled.button`
+  background: linear-gradient(to right, #cf2e2e, #ff6900);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  height: 50px;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(207, 46, 46, 0.3);
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(207, 46, 46, 0.5);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  @media screen and (max-width: 960px) {
+    height: auto;
+    padding: 1.5rem;
+    width: 100%;
+    justify-content: center;
+    margin-top: 10px;
+  }
+`;

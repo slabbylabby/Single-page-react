@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import * as XLSX from "xlsx";
 
 interface InventoryItem {
   name: string;
@@ -61,125 +60,18 @@ const getStatusColor = (status: string) => {
   }
 };
 
-const DataTable = () => {
-  const [inventoryData, setInventoryData] = useState<InventoryData>(data);
-  const [fileName, setFileName] = useState<string>("");
+const DataTable = ({ inventoryData: externalData }: { inventoryData?: InventoryData | null }) => {
+  const [inventoryData, setInventoryData] = useState<InventoryData>(externalData || data);
 
-  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
-
-    setFileName(file.name);
-    const reader = new FileReader();
-
-    reader.onload = (e) => {
-      try {
-        const arrayBuffer = e.target?.result as ArrayBuffer;
-        const workbook = XLSX.read(arrayBuffer, { type: "array" });
-        const worksheet = workbook.Sheets[workbook.SheetNames[0]];
-        const jsonData: any[] = XLSX.utils.sheet_to_json(worksheet);
-
-        // Transform Excel data to our format
-        const transformedData: InventoryData = {};
-
-        jsonData.forEach((row) => {
-          const category = row.Category || "Uncategorized";
-          const subcategory = row.Subcategory || "General";
-
-          if (!transformedData[category]) {
-            transformedData[category] = {};
-          }
-
-          if (!transformedData[category][subcategory]) {
-            transformedData[category][subcategory] = [];
-          }
-
-          transformedData[category][subcategory].push({
-            name: row["Product Name"] || row.Name || "",
-            sku: row.SKU || row.Sku || "",
-            quantity: parseInt(row.Quantity) || 0,
-            price: parseFloat(row.Price) || 0,
-            status: row.Status || "In Stock",
-          });
-        });
-
-        setInventoryData(transformedData);
-        alert(`✅ Successfully imported ${jsonData.length} items from ${file.name}`);
-      } catch (error) {
-        alert("❌ Error reading Excel file. Please ensure it has columns: Category, Subcategory, Product Name, SKU, Quantity, Price, Status");
-        console.error(error);
-      }
-    };
-
-    reader.readAsArrayBuffer(file);
-    event.target.value = "";
-  };
+  React.useEffect(() => {
+    if (externalData) {
+      setInventoryData(externalData);
+    }
+  }, [externalData]);
 
   return (
     <div style={{ padding: "40px 20px", background: "#32373c", color: "#ffffff", minHeight: "100vh" }}>
       <div style={{ maxWidth: "100%", width: "100%", margin: "0 auto" }}>
-        {/* Header Section */}
-        <div style={{ marginBottom: "30px", display: "flex", alignItems: "center", justifyContent: "space-between", paddingRight: "20px" }}>
-          <div>
-            <h1 style={{ fontSize: "40px", fontWeight: "bold", marginBottom: "5px", color: "#ffffff", lineHeight: "1.2" }}>
-              Inventory Management
-            </h1>
-            {fileName && (
-              <p style={{ fontSize: "13px", color: "#cf2e2e", fontWeight: "500", lineHeight: "1.4" }}>
-                📄 Loaded from: {fileName}
-              </p>
-            )}
-          </div>
-
-          {/* Import Button */}
-          <div style={{ position: "relative" }}>
-            <input
-              type="file"
-              accept=".xlsx,.xls,.csv"
-              onChange={handleFileUpload}
-              style={{
-                position: "absolute",
-                opacity: 0,
-                width: 0,
-                height: 0,
-                cursor: "pointer",
-              }}
-              id="excel-upload"
-            />
-            <label
-              htmlFor="excel-upload"
-              style={{
-                display: "inline-block",
-                padding: "10px 18px",
-                background: "linear-gradient(to right, #cf2e2e, #ff6900)",
-                color: "#fff",
-                fontWeight: "600",
-                fontSize: "13px",
-                borderRadius: "6px",
-                cursor: "pointer",
-                transition: "all 0.3s ease",
-                border: "2px solid transparent",
-                boxShadow: "0 2px 8px rgba(207, 46, 46, 0.3)",
-                lineHeight: "1.4",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLLabelElement).style.boxShadow =
-                  "0 4px 12px rgba(207, 46, 46, 0.5)";
-                (e.currentTarget as HTMLLabelElement).style.transform =
-                  "translateY(-2px)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLLabelElement).style.boxShadow =
-                  "0 2px 8px rgba(207, 46, 46, 0.3)";
-                (e.currentTarget as HTMLLabelElement).style.transform =
-                  "translateY(0)";
-              }}
-            >
-              📥 Import Excel File
-            </label>
-          </div>
-        </div>
-
         {/* Categories */}
         {Object.entries(inventoryData).map(([categoryName, subcategories]) => (
           <div key={categoryName} style={{ marginBottom: "50px" }}>
