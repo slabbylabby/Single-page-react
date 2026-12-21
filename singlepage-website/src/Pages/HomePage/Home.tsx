@@ -1,17 +1,14 @@
 import React from 'react'
-import InfoSection from "../../compoents/InfoSection/InfoSection"
-import Pricing from '../../compoents/Pricing/Pricing';
-import { homeObjOne1, homeObjOne2, homeObjOne3, homeObjOne4 } from "../Data";
 
+import InfoSection from "../../components/InfoSection/InfoSection"
+import { homeObjOne1 } from "../Data";
+import DataTable from '../../components/DataTable/DataTable';
 
 const Home = () => {
   return (
     <>
+      <DataTable />
       <InfoSection {...homeObjOne1} />
-      <InfoSection {...homeObjOne2} />
-      <InfoSection {...homeObjOne3} />
-      <Pricing/>
-      <InfoSection {...homeObjOne4} />
     </>
   );
 }

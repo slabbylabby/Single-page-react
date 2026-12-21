@@ -1,5 +1,5 @@
 import React from "react";
-import  InfoSection  from "../../compoents/InfoSection/InfoSection";
+import  InfoSection  from "../../components/InfoSection/InfoSection";
 import { homeObjOne1, homeObjOne2 } from "../Data";
 
 function Products() {

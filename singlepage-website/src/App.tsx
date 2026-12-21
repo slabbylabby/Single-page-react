@@ -4,12 +4,12 @@ import {
   Switch,
   Route,
 } from "react-router-dom";
-import Navbar from "./compoents/Navbar/Navbar";
+import Navbar from "./components/Navbar/Navbar";
 import Home from "./Pages/HomePage/Home";
 import Services from "./Pages/Services/Services";
 import Products from "./Pages/Products/Products";
-import Footer from "./compoents/Footer/Footer";
-import ScrollToTop from "./compoents/ScrollToTop";
+import Footer from "./components/Footer/Footer";
+import ScrollToTop from "./components/ScrollToTop";
 
 function App() {
   return (
