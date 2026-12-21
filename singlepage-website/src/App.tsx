@@ -1,9 +1,5 @@
 import GlobalStyle from "./GlobalStyles"
-import {
-  BrowserRouter as Router,
-  Switch,
-  Route,
-} from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar/Navbar";
 import Home from "./Pages/HomePage/Home";
 import Services from "./Pages/Services/Services";
@@ -17,12 +13,11 @@ function App() {
       <GlobalStyle />
       <ScrollToTop />
       <Navbar />
-      <Switch>
-        <Route path="/" exact component={Home} />
-        <Route path="/services" component={Services} />
-        <Route path="/products" component={Products} />
-
-      </Switch>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/products" element={<Products />} />
+      </Routes>
       <Footer />
     </Router>
   );

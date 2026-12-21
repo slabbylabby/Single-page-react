@@ -1,14 +1,12 @@
 import styled, { createGlobalStyle } from "styled-components";
 
 const GlobalStyle = createGlobalStyle`
-    *{
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-        font-family: "Source Sans Pro",sans-serif;
-
-    }
-
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Source Sans Pro", sans-serif;
+  }
 `;
 
 interface ButtonProps {
@@ -45,12 +43,11 @@ export const Button = styled.button<ButtonProps>`
 
   &:hover {
     transition: all 0.3s ease-out;
-    background: #fff;
     background: ${({ primary }) => (primary ? "#0467FB" : "#4859F7")};
   }
 
-  @media screen and (max-width: 960px){
-      width: 100%;
+  @media screen and (max-width: 960px) {
+    width: 100%;
   }
 `;
 
