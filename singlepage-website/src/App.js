@@ -1,10 +1,8 @@
-import react from "react"
 import GlobalStyle from "./GlobalStyles"
 import {
   BrowserRouter as Router,
   Switch,
   Route,
-  BrowserRouter,
 } from "react-router-dom";
 import Navbar from "./compoents/Navbar/Navbar";
 import Home from "./Pages/HomePage/Home";
