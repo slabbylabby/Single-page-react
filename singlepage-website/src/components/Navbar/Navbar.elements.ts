@@ -4,8 +4,8 @@ import { FaMagento } from "react-icons/fa"
 import { Link } from "react-router-dom"
 
 export const Nav = styled.nav`
-  background: #32373c;
-  height: 50px;
+  background: #1a1a1a;
+  height: 70px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -13,31 +13,39 @@ export const Nav = styled.nav`
   position: sticky;
   top: 0;
   z-index: 999;
+  box-shadow: 0 4px 12px rgba(207, 46, 46, 0.2);
+  border-bottom: 3px solid #cf2e2e;
 `;
 
 export const NavbarContainer = styled(Conatainer)`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 50px;
+  height: 70px;
   width: 100%;
-  padding: 0 30px;
+  padding: 0;
+  padding-left: 15px;
+  padding-right: 30px;
 `
 
 export const NavLogo = styled(Link)`
   color: #fff;
   cursor: pointer;
   text-decoration: none;
-  font-size: 1.3rem;
+  font-size: 1.5rem;
   display: flex;
   align-items: center;
   white-space: nowrap;
   flex-shrink: 0;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-right: auto;
 `
 
 export const NavIcon = styled(FaMagento)`
-  margin-right: 0.5rem;
+  margin-right: 0.75rem;
   color: #cf2e2e;
+  font-size: 1.8rem;
 `
 
 export const MobileIcon = styled.div`
@@ -46,10 +54,10 @@ export const MobileIcon = styled.div`
   @media screen and (max-width: 960px) {
     display: block;
     position: absolute;
-    top: 0;
-    right: 0;
-    transform: translate(-100%, 60%) !important;
-    font-size: 1.8rem;
+    top: 50%;
+    right: 1rem;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
     cursor: pointer;
     color: #fff;
   }
@@ -64,38 +72,43 @@ export const NavMenu = styled.ul<NavMenuProps>`
   align-items: center;
   list-style: none;
   text-align: center;
-  margin-left: auto;
+  margin-left: 0;
+  gap: 1rem;
 
   @media screen and (max-width: 960px) {
     display: flex;
     flex-direction: column;
     width: 100%;
-    height: 90vh;
+    max-height: calc(100vh - 50px);
     position: absolute;
     top: 50px;
     left: ${({ click }) => (click ? 0 : "-100%")};
     opacity: 1;
     transition: all 0.5s ease-in-out;
     background: #32373c;
+    overflow-y: auto;
+    gap: 0;
   }
 `;
 
 export const NavItem = styled.li`
-  height: 50px;
-  border-bottom: 2px solid transparent;
+  height: 70px;
+  border-bottom: 3px solid transparent;
   display: flex;
   align-items: center;
 
   &:hover {
-    border-bottom: 2px solid #cf2e2e;
+    border-bottom: 3px solid #cf2e2e;
+    background: rgba(207, 46, 46, 0.05);
   }
 
   @media screen and (max-width: 960px) {
     width: 100%;
     height: auto;
+    border-bottom: none;
 
     &:hover {
-      border: none;
+      background: rgba(207, 46, 46, 0.1);
     }
   }
 `;
@@ -105,9 +118,15 @@ export const NavLinks = styled(Link)`
   display: flex;
   align-items: center;
   text-decoration: none;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 1.5rem;
   height: 100%;
-  font-size: 0.95rem;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+
+  &:hover {
+    color: #ff6900;
+  }
 
   @media screen and (max-width: 960px) {
     text-align: center;
@@ -127,8 +146,8 @@ export const ImportButton = styled.button`
   background: linear-gradient(to right, #cf2e2e, #ff6900);
   color: #fff;
   border: none;
-  padding: 0.5rem 1rem;
-  font-size: 0.95rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
   font-weight: 600;
   border-radius: 6px;
   cursor: pointer;
@@ -137,10 +156,10 @@ export const ImportButton = styled.button`
   height: 50px;
   white-space: nowrap;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(207, 46, 46, 0.3);
+  box-shadow: 0 4px 12px rgba(207, 46, 46, 0.3);
 
   &:hover {
-    box-shadow: 0 4px 12px rgba(207, 46, 46, 0.5);
+    box-shadow: 0 6px 16px rgba(207, 46, 46, 0.5);
     transform: translateY(-2px);
   }
 

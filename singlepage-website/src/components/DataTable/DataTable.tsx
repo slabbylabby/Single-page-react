@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import styled from "styled-components";
+import { FaChevronDown, FaChevronUp, FaEdit, FaSave, FaTimes } from "react-icons/fa";
 
 interface InventoryItem {
   name: string;
@@ -13,6 +15,143 @@ interface Category {
 }
 
 type InventoryData = Record<string, Category>;
+type InventoryStatus = InventoryItem["status"];
+
+const ActionButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: linear-gradient(to right, #cf2e2e, #ff6900);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(207, 46, 46, 0.25);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 10px rgba(207, 46, 46, 0.4);
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    transform: none;
+  }
+`;
+
+const QuantityControl = styled.div`
+  display: inline-flex;
+  align-items: stretch;
+  width: 70px;
+  border: 1px solid #60666c;
+  border-radius: 4px;
+  background: #2a2e31;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:focus-within {
+    border-color: #ff6900;
+    box-shadow: 0 0 0 2px rgba(255, 105, 0, 0.25);
+  }
+`;
+
+const QuantityInput = styled.input`
+  box-sizing: border-box;
+  width: 50px;
+  min-width: 0;
+  padding: 6px 4px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  text-align: center;
+  appearance: textfield;
+
+  &:focus {
+    outline: none;
+  }
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+  }
+`;
+
+const QuantityStepper = styled.div`
+  display: flex;
+  flex-direction: column;
+  width: 20px;
+  border-left: 1px solid #60666c;
+`;
+
+const QuantityStepperButton = styled.button`
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ff6900;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(to right, #cf2e2e, #ff6900);
+    color: #fff;
+  }
+
+  &:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid #ff6900;
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    color: #60666c;
+    cursor: not-allowed;
+  }
+`;
+
+const StatusSelect = styled.select`
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 6px 26px 6px 8px;
+  border: 1px solid #60666c;
+  border-radius: 4px;
+  background: #2a2e31;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:focus {
+    border-color: #ff6900;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(255, 105, 0, 0.25);
+  }
+
+  option {
+    background: #2a2e31;
+    color: #fff;
+  }
+`;
 
 // Inventory Management System Data
 const data: InventoryData = {
@@ -62,12 +201,42 @@ const getStatusColor = (status: string) => {
 
 const DataTable = ({ inventoryData: externalData }: { inventoryData?: InventoryData | null }) => {
   const [inventoryData, setInventoryData] = useState<InventoryData>(externalData || data);
+  const [editingRow, setEditingRow] = useState<string | null>(null);
+  const [editValues, setEditValues] = useState<{ quantity: string; status: InventoryStatus } | null>(null);
 
   React.useEffect(() => {
     if (externalData) {
       setInventoryData(externalData);
     }
   }, [externalData]);
+
+  const startEditing = (rowKey: string, item: InventoryItem) => {
+    setEditingRow(rowKey);
+    setEditValues({ quantity: String(item.quantity), status: item.status });
+  };
+
+  const saveEdit = (categoryName: string, subcategoryName: string, itemIndex: number) => {
+    if (!editValues || editValues.quantity === "") return;
+
+    setInventoryData((currentData) => ({
+      ...currentData,
+      [categoryName]: {
+        ...currentData[categoryName],
+        [subcategoryName]: currentData[categoryName][subcategoryName].map((item, index) =>
+          index === itemIndex
+            ? { ...item, quantity: Number(editValues.quantity), status: editValues.status }
+            : item
+        ),
+      },
+    }));
+    setEditingRow(null);
+    setEditValues(null);
+  };
+
+  const cancelEdit = () => {
+    setEditingRow(null);
+    setEditValues(null);
+  };
 
   return (
     <div style={{ padding: "40px 20px", background: "#32373c", color: "#ffffff", minHeight: "100vh" }}>
@@ -124,7 +293,7 @@ const DataTable = ({ inventoryData: externalData }: { inventoryData?: InventoryD
                         }}
                       >
                         <th
-                          colSpan={3}
+                          colSpan={4}
                           style={{
                             padding: "10px 12px",
                             textAlign: "left",
@@ -190,13 +359,33 @@ const DataTable = ({ inventoryData: externalData }: { inventoryData?: InventoryD
                         >
                           Status
                         </th>
+                        <th
+                          style={{
+                            padding: "9px 10px",
+                            textAlign: "center",
+                            color: "#fff",
+                            fontWeight: "600",
+                            fontSize: "12px",
+                            textTransform: "uppercase",
+                            letterSpacing: "0.3px",
+                            border: "1px solid rgba(255, 255, 255, 0.2)",
+                            lineHeight: "1.3",
+                          }}
+                        >
+                          Actions
+                        </th>
                       </tr>
                     </thead>
 
                     <tbody>
                       {items.map((item, idx) => (
+                        (() => {
+                          const rowKey = `${categoryName}-${subcategoryName}-${idx}`;
+                          const isEditing = editingRow === rowKey;
+
+                          return (
                         <tr
-                          key={`${subcategoryName}-${idx}`}
+                          key={rowKey}
                           style={{
                             background: "#3d4248",
                             borderBottom: "1px solid #2a2e31",
@@ -234,7 +423,47 @@ const DataTable = ({ inventoryData: externalData }: { inventoryData?: InventoryD
                               lineHeight: "1.4",
                             }}
                           >
-                            {item.quantity}
+                            {isEditing && editValues ? (
+                              <QuantityControl>
+                                <QuantityInput
+                                  type="number"
+                                  inputMode="numeric"
+                                  min={0}
+                                  step={1}
+                                  aria-label={`Quantity for ${item.name}`}
+                                  value={editValues.quantity}
+                                  onChange={(event) => {
+                                    const quantity = event.target.value;
+                                    if (quantity === "" || /^[0-9]+$/.test(quantity)) {
+                                      setEditValues({ ...editValues, quantity });
+                                    }
+                                  }}
+                                />
+                                <QuantityStepper>
+                                  <QuantityStepperButton
+                                    type="button"
+                                    aria-label={`Increase quantity for ${item.name}`}
+                                    onClick={() => setEditValues({
+                                      ...editValues,
+                                      quantity: String((Number(editValues.quantity) || 0) + 1),
+                                    })}
+                                  >
+                                    <FaChevronUp aria-hidden="true" size={8} />
+                                  </QuantityStepperButton>
+                                  <QuantityStepperButton
+                                    type="button"
+                                    aria-label={`Decrease quantity for ${item.name}`}
+                                    disabled={Number(editValues.quantity) <= 0}
+                                    onClick={() => setEditValues({
+                                      ...editValues,
+                                      quantity: String(Math.max(0, Number(editValues.quantity) - 1)),
+                                    })}
+                                  >
+                                    <FaChevronDown aria-hidden="true" size={8} />
+                                  </QuantityStepperButton>
+                                </QuantityStepper>
+                              </QuantityControl>
+                            ) : item.quantity}
                           </td>
                           <td
                             style={{
@@ -243,7 +472,20 @@ const DataTable = ({ inventoryData: externalData }: { inventoryData?: InventoryD
                               border: "1px solid #2a2e31",
                             }}
                           >
-                            <span
+                            {isEditing && editValues ? (
+                              <StatusSelect
+                                aria-label={`Status for ${item.name}`}
+                                value={editValues.status}
+                                onChange={(event) => setEditValues({
+                                  ...editValues,
+                                  status: event.target.value as InventoryStatus,
+                                })}
+                              >
+                                <option value="In Stock">In Stock</option>
+                                <option value="Low Stock">Low Stock</option>
+                                <option value="Out of Stock">Out of Stock</option>
+                              </StatusSelect>
+                            ) : <span
                               style={{
                                 display: "inline-flex",
                                 alignItems: "center",
@@ -257,9 +499,43 @@ const DataTable = ({ inventoryData: externalData }: { inventoryData?: InventoryD
                               className={getStatusColor(item.status)}
                             >
                               {item.status}
-                            </span>
+                            </span>}
+                          </td>
+                          <td style={{ padding: "9px 10px", textAlign: "center", border: "1px solid #2a2e31" }}>
+                            {isEditing ? (
+                              <>
+                                <ActionButton
+                                  type="button"
+                                  disabled={editValues?.quantity === ""}
+                                  aria-label="Save changes"
+                                  title="Save changes"
+                                  onClick={() => saveEdit(categoryName, subcategoryName, idx)}
+                                >
+                                  <FaSave aria-hidden="true" />
+                                </ActionButton>{" "}
+                                <ActionButton
+                                  type="button"
+                                  aria-label="Cancel editing"
+                                  title="Cancel editing"
+                                  onClick={cancelEdit}
+                                >
+                                  <FaTimes aria-hidden="true" />
+                                </ActionButton>
+                              </>
+                            ) : (
+                              <ActionButton
+                                type="button"
+                                aria-label={`Edit ${item.name}`}
+                                title={`Edit ${item.name}`}
+                                onClick={() => startEditing(rowKey, item)}
+                              >
+                                <FaEdit aria-hidden="true" />
+                              </ActionButton>
+                            )}
                           </td>
                         </tr>
+                          );
+                        })()
                       ))}
                     </tbody>
                   </table>

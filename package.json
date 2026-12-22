@@ -1,0 +1,13 @@
+{
+  "name": "single-page-react",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "singlepage-website"
+  ],
+  "scripts": {
+    "start": "npm run start --workspace=singlepage-website",
+    "build": "npm run build --workspace=singlepage-website",
+    "test": "npm run test --workspace=singlepage-website"
+  }
+}
